@@ -514,3 +514,23 @@ APK: master run 45057814862 (expires 22 Dec); #74 run 46172887602.
 
 Next run: `privacy.html`/`terms.html` to `data/` once #69/#70 merge; otherwise port the quick search chips (#6) onto
 master as a small PR.
+
+## Nightly run 10: Mon 30 Nov, 01:47 MYT
+
+No merges or comments since run 9. `master` (22e36f3c) unchanged and green; #69, #70, #72, #73, #74 green, waiting
+for Hamza. #71 still has the two macOS CMake jobs cancelled by GitHub runner capacity.
+
+### PRs
+- #75 `feat/explore-chips-v2` -> master: quick search chips (Minyak, Surau, Mamak, Parkir, EV, Klinik, R&R, Tandas,
+  ATM) ported from #6 onto master. Uses the Sampai theme tokens instead of #6's old `my_*` colours, no feature flag
+  (landscape has no chips row), Chinese labels added. Strings via Twine, separate `[strings] Regenerated` commit.
+  CI all green (build, lint, unit tests incl. `ExploreChipsTest`, ktlint, detekt, strings).
+  APK: https://github.com/hamzaiqbal-dev/malaysia-nav/actions/runs/46291897876. #6 can be closed after #75 merges.
+- #69: launch checklist updated for 30 Nov.
+
+Local tooling note: twine needs `git submodule update --init tools/python/twine`; ktlint 1.8.0 from GitHub releases.
+
+APK: master run 45057814862 (expires 22 Dec); #75 run 46291897876.
+
+Next run: port the toll total in RM onto #59's data (old #2/#35/#43), or `privacy.html`/`terms.html` to `data/` once
+#69/#70 merge.
