@@ -887,4 +887,24 @@
     <string name="track_recording_finish">结束</string>
     <!-- Accessibility label for the button that reverses the complete planned route, including intermediate stops. -->
     <string name="reverse_route">反转路线</string>
+
+    <!-- SECTION: Sampai quick search chips -->
+    <!-- Quick search chip on the map (petrol stations). Keep to one short word. -->
+    <string name="my_chip_fuel">加油站</string>
+    <!-- Quick search chip on the map (mosques and prayer rooms). Keep to one short word. -->
+    <string name="my_chip_surau">祈祷室</string>
+    <!-- Quick search chip on the map (restaurants). Keep to one short word. -->
+    <string name="my_chip_mamak">嘛嘛档</string>
+    <!-- Quick search chip on the map (parking). Keep to one short word. -->
+    <string name="my_chip_parking">停车场</string>
+    <!-- Quick search chip on the map (EV chargers). Keep to one short word. -->
+    <string name="my_chip_ev">充电站</string>
+    <!-- Quick search chip on the map (clinics). Keep to one short word. -->
+    <string name="my_chip_clinic">诊所</string>
+    <!-- Quick search chip on the map (highway rest areas). Keep to one short word. -->
+    <string name="my_chip_rest_area">休息站</string>
+    <!-- Quick search chip on the map (toilets). Keep to one short word. -->
+    <string name="my_chip_toilet">厕所</string>
+    <!-- Quick search chip on the map (ATMs). Keep to one short word. -->
+    <string name="my_chip_atm">ATM</string>
 </resources>
