@@ -1,6 +1,6 @@
 # Sampai launch checklist
 
-Updated by the nightly run. Last update: Sun 29 Nov 2026.
+Updated by the nightly run. Last update: Mon 30 Nov 2026.
 Goal: a Google Play closed test, then a public launch. Background: `docs/my/AUDIT-2026-11-22.md` on `master`.
 
 Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
@@ -12,7 +12,7 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
 - 23 Nov: #67 (beta jobs skipped without secrets) and #68 (map palette, Malaysian region names, search categories
   and brands, README, last upstream links) merged. `master` CI is green; the weekly monkey test passed.
 - 18 old-stack PRs are still open (#2–#50). Most overlap `master` now. **(Hamza)** close them, or name the ones you
-  still want ported: the toll total (#2/#27/#32/#35/#36/#43), quick chips (#6), Tamil UI (#46).
+  still want ported: the toll total (#2/#27/#32/#35/#36/#43), Tamil UI (#46). Quick chips (#6) are ported in #75.
 
 ## Install it on your phone
 
@@ -61,6 +61,8 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
 
 - [x] Toll plaza data file, PLUS plazas from OSM, all rates TBC (#59). Not used by the app yet.
 - [x] Malaysian search categories and brands in Malay, English, Chinese and Tamil (#68).
+- [ ] Quick search chips on the map (Minyak, Surau, Mamak, Parkir, EV, Klinik, R&R, Tandas, ATM): #75, waiting
+  for merge; supersedes #6.
 - [ ] Toll total in RM on the route preview and HUD (was #2/#35/#43 in the old stack; needs porting on #59's data).
 - [ ] Speed cameras: the upstream engine already warns from OpenStreetMap `highway=speed_camera` points; how many
   Malaysian AES/AWAS cameras OSM has is not checked yet.
