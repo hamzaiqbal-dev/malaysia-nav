@@ -1,6 +1,6 @@
 # Sampai launch checklist
 
-Updated by the nightly run. Last update: Mon 30 Nov 2026.
+Updated by the nightly run. Last update: Tue 1 Dec 2026.
 Goal: a Google Play closed test, then a public launch. Background: `docs/my/AUDIT-2026-11-22.md` on `master`.
 
 Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
@@ -13,6 +13,9 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
   and brands, README, last upstream links) merged. `master` CI is green; the weekly monkey test passed.
 - 18 old-stack PRs are still open (#2–#50). Most overlap `master` now. **(Hamza)** close them, or name the ones you
   still want ported: the toll total (#2/#27/#32/#35/#36/#43), Tamil UI (#46). Quick chips (#6) are ported in #75.
+- 1 Dec: the nightly PRs #69–#76 are all green and checked to merge cleanly onto `master` one after another
+  in number order, with no string regeneration conflicts. **(Hamza)** merge them in that order; nothing else is
+  needed between merges.
 
 ## Install it on your phone
 
