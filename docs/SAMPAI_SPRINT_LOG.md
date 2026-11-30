@@ -534,3 +534,21 @@ APK: master run 45057814862 (expires 22 Dec); #75 run 46291897876.
 
 Next run: port the toll total in RM onto #59's data (old #2/#35/#43), or `privacy.html`/`terms.html` to `data/` once
 #69/#70 merge.
+
+## Nightly run 11: Tue 1 Dec, 01:47 MYT
+
+No merges or comments since run 10. `master` (22e36f3c) unchanged and green; #69, #70, #72, #73, #74, #75 green,
+waiting for Hamza. Re-ran #71's two macOS CMake jobs (cancelled by runner capacity); queued again at log time.
+
+With 27 PRs open, tonight was queue care, not a new feature: merged #69–#76 locally onto `master` in number order.
+All merge cleanly and regenerating strings on the result changes nothing, so Hamza can merge them in that order.
+
+### PRs
+- #76 `strings/qt-malay` -> master: commits the Malay desktop translation `qt/translations/ms/organicmaps.ts` that
+  `generate_localizations.sh` already produced (the untracked file noted in run 8). Generated file only.
+- #69: launch checklist updated for 1 Dec, with the merge order.
+
+APK: master run 45057814862 (expires 22 Dec); #75 run 46291897876.
+
+Next run: if the queue is still unmerged, keep it green and stop there; otherwise port the toll total in RM onto
+master's `TollTable` as one PR replacing #2/#27/#32/#35/#36/#43, or move `privacy.html`/`terms.html` to `data/`.
