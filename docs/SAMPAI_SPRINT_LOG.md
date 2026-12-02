@@ -570,3 +570,21 @@ APK: master run 45057814862 (expires 22 Dec; trigger a fresh `master` build arou
 
 Next run: same rule. If the queue merges, port the toll total in RM onto master's `TollTable` as one PR replacing
 #2/#27/#32/#35/#36/#43, or move `privacy.html`/`terms.html` to `data/`.
+
+## Nightly run 13: Thu 3 Dec, 01:47 MYT
+
+No merges or comments since run 12. `master` (22e36f3c) unchanged and green; #69, #70, #72, #73, #74, #75 green,
+waiting for Hamza. #71 (two jobs) and #76 (one job) macOS CMake jobs cancelled again: annotation confirms GitHub
+never assigned a macOS arm64 runner within 15 minutes ("not acquired by Runner"), not a code failure. Re-ran.
+
+Queue care only, as planned: no new PR while #69–#76 wait.
+
+### PRs
+- #69: launch checklist updated for 3 Dec.
+- #71, #76: cancelled macOS jobs re-run.
+
+APK: master run 45057814862 (expires 22 Dec; trigger a fresh `master` build around 15 Dec if nothing merges);
+#75 run 46291897876.
+
+Next run: same rule. If the queue merges, port the toll total in RM onto master's `TollTable` as one PR replacing
+#2/#27/#32/#35/#36/#43, or move `privacy.html`/`terms.html` to `data/`.
