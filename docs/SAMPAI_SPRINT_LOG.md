@@ -588,3 +588,19 @@ APK: master run 45057814862 (expires 22 Dec; trigger a fresh `master` build arou
 
 Next run: same rule. If the queue merges, port the toll total in RM onto master's `TollTable` as one PR replacing
 #2/#27/#32/#35/#36/#43, or move `privacy.html`/`terms.html` to `data/`.
+
+## Nightly run 14: Fri 4 Dec, 01:47 MYT
+
+No merges or comments since run 13. `master` (22e36f3c) unchanged and green. The re-runs from run 13 finished:
+every check on #69–#76 is now green, including #71 and #76's macOS CMake jobs. #69 (docs only) runs no checks.
+
+Queue care only, as planned: no new PR while #69–#76 wait.
+
+### PRs
+- #69: launch checklist updated for 4 Dec (2–3 Dec notes condensed).
+
+APK: master run 45057814862 (expires 22 Dec; trigger a fresh `master` build around 15 Dec if nothing merges);
+#75 run 46291897876.
+
+Next run: same rule. If the queue merges, port the toll total in RM onto master's `TollTable` as one PR replacing
+#2/#27/#32/#35/#36/#43, or move `privacy.html`/`terms.html` to `data/`.
