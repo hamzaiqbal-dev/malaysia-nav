@@ -1,6 +1,6 @@
 # Sampai launch checklist
 
-Updated by the nightly run. Last update: Fri 4 Dec 2026.
+Updated by the nightly run. Last update: Sat 5 Dec 2026.
 Goal: a Google Play closed test, then a public launch. Background: `docs/my/AUDIT-2026-11-22.md` on `master`.
 
 Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
@@ -16,10 +16,9 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
 - 1 Dec: the nightly PRs #69–#76 are all green and checked to merge cleanly onto `master` one after another
   in number order, with no string regeneration conflicts. **(Hamza)** merge them in that order; nothing else is
   needed between merges.
-- 2–3 Dec: still no merges. #71/#76 macOS CMake jobs were not picked up by a GitHub runner (capacity, not code);
-  re-run.
-- 4 Dec: still no merges; `master` (22e36f3c) green. The re-runs finished: every check on #69–#76 is now green,
-  including #71 and #76. **(Hamza)** the whole queue is ready to merge in number order.
+- 2–5 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
+  earlier macOS cancellations were runner capacity, re-run and passed). **(Hamza)** the whole queue is ready to
+  merge in number order.
 
 ## Install it on your phone
 
