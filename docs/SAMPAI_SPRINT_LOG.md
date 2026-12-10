@@ -708,7 +708,8 @@ each PR mergeable cleanly.
 Queue care only, as planned: no new PR while #69–#76 wait.
 
 ### PRs
-- #69: launch checklist updated for 11 Dec.
+- #69: launch checklist updated for 11 Dec. Android Lint failed once (Gradle plugin portal could not resolve
+  `com.github.triplet.play` 4.1.1, transient); re-ran the failed job, now green.
 
 APK: master run 45057814862 (expires 22 Dec; trigger a fresh `master` build around 15 Dec if nothing merges);
 #75 run 46291897876.
