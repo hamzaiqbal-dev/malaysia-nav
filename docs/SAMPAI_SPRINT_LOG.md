@@ -725,7 +725,8 @@ each PR mergeable cleanly.
 Queue care only, as planned: no new PR while #69–#76 wait.
 
 ### PRs
-- #69: launch checklist updated for 12 Dec.
+- #69: launch checklist updated for 12 Dec. FdroidDebug failed once (same transient `com.github.triplet.play`
+  4.1.1 plugin-portal miss as run 21); re-ran the failed job, now green.
 
 APK: master run 45057814862 (expires 22 Dec; trigger a fresh `master` build around 15 Dec if nothing merges);
 #75 run 46291897876.
