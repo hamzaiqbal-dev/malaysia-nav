@@ -749,3 +749,22 @@ APK: master run 45057814862 (expires 22 Dec; trigger a fresh `master` build arou
 
 Next run: same rule. If the queue merges, port the toll total in RM onto master's `TollTable` as one PR replacing
 #2/#27/#32/#35/#36/#43, or move `privacy.html`/`terms.html` to `data/`.
+
+## Nightly run 24: Mon 14 Dec, 01:47 MYT
+
+No merges or comments from Hamza since run 23. `master` (22e36f3c) unchanged and green; every check on
+#69–#76 green and each PR mergeable cleanly.
+
+Queue care only, as planned: no new PR while #69–#76 wait.
+
+### Done
+- Rebuilt the APK from `master` ahead of the 22 Dec expiry: run 49142860310, artifact
+  `sampai-google-debug-arm64`, expires 12 Jan 2027. First attempt hit the `com.github.triplet.play` 4.1.1
+  plugin-portal miss again (third time this week); re-ran the failed job, green. If it keeps recurring, a small
+  CI PR could retry Gradle or cache the plugin.
+- #69: launch checklist updated for 14 Dec with the new APK link.
+
+APK: master run 49142860310 (expires 12 Jan 2027).
+
+Next run: same rule. If the queue merges, port the toll total in RM onto master's `TollTable` as one PR replacing
+#2/#27/#32/#35/#36/#43, or move `privacy.html`/`terms.html` to `data/`.
