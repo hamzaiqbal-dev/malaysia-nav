@@ -1,6 +1,6 @@
 # Sampai launch checklist
 
-Updated by the nightly run. Last update: Sun 13 Dec 2026.
+Updated by the nightly run. Last update: Mon 14 Dec 2026.
 Goal: a Google Play closed test, then a public launch. Background: `docs/my/AUDIT-2026-11-22.md` on `master`.
 
 Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
@@ -16,15 +16,15 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
 - 1 Dec: the nightly PRs #69–#76 are all green and checked to merge cleanly onto `master` one after another
   in number order, with no string regeneration conflicts. **(Hamza)** merge them in that order; nothing else is
   needed between merges.
-- 2–13 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
+- 2–14 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
   earlier macOS cancellations were runner capacity, re-run and passed). **(Hamza)** the whole queue is ready to
   merge in number order.
 
 ## Install it on your phone
 
 - [x] Workflow "Android Sampai APK" builds a debug APK from `master` (artifact `sampai-google-debug-arm64`). Latest
-  from `master` at #68 (23 Nov, succeeded): [45057814862](https://github.com/hamzaiqbal-dev/malaysia-nav/actions/runs/45057814862),
-  expires 22 Dec 2026.
+  from `master` (22e36f3c, rebuilt 14 Dec, succeeded): [49142860310](https://github.com/hamzaiqbal-dev/malaysia-nav/actions/runs/49142860310),
+  expires 12 Jan 2027.
   Download while signed in to GitHub, unzip, install the `.apk`. Artifacts expire after 30 days, so re-run the
   workflow (Actions → Android Sampai APK → Run workflow) for a fresh one.
 - Debug builds are signed with the repo's public debug key: fine for you and friends, never for a store.
