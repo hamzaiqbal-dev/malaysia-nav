@@ -768,3 +768,19 @@ APK: master run 49142860310 (expires 12 Jan 2027).
 
 Next run: same rule. If the queue merges, port the toll total in RM onto master's `TollTable` as one PR replacing
 #2/#27/#32/#35/#36/#43, or move `privacy.html`/`terms.html` to `data/`.
+
+## Nightly run 25: Tue 15 Dec, 01:47 MYT
+
+No merges or comments from Hamza since run 24. `master` (22e36f3c) unchanged and green; every check on
+#69–#76 green and each PR mergeable cleanly.
+
+Queue care only, as planned: no new PR while #69–#76 wait.
+
+### PRs
+- #69: launch checklist updated for 15 Dec (019feb16). That commit's author name came out as "Hamza Iqbal"
+  instead of "Claude" (email is the bot's); a force-push to fix it was blocked, so it stays as is.
+
+APK: master run 49142860310 (expires 12 Jan 2027).
+
+Next run: same rule. If the queue merges, port the toll total in RM onto master's `TollTable` as one PR replacing
+#2/#27/#32/#35/#36/#43, or move `privacy.html`/`terms.html` to `data/`.
