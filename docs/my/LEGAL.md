@@ -63,7 +63,8 @@ The upstream audit is the authority for items marked "per `copyright.html`"; the
 
 The draft is `android/app/src/main/assets/privacy.html`. It describes what the app does today:
 
-- On the phone only: location, searches, history, bookmarks, tracks, settings, saved reports.
+- On the phone, never sent to Sampai: location, searches, history, bookmarks, tracks, settings, saved reports.
+- In the user's own phone backup: `allowBackup` is on, and `res/xml/backup_content*.xml` include `bookmarks/` (bookmarks and tracks) and `settings.ini` (settings, search history, last map view), so Android copies these to the user's Google account. Saved reports (`filesDir`) and the OSM login are not included. iOS has an optional iCloud sync for bookmarks and tracks.
 - Leaves the phone: map download requests (IP address visible to GitHub, which hosts the map files as release assets since #64; GitHub, Inc. is a US company, so this is a transfer outside Malaysia), optional OpenStreetMap login/edits, links the user opens, logs only if the user emails them.
 - No ads, analytics, crash reporting, accounts or tracking.
 
@@ -79,7 +80,7 @@ For the lawyer: PDPA notice must be in Malay and English (done in draft); a name
 | App activity, web history, diagnostics | Not collected (no Crashlytics in the build; logs stay on the device unless the user emails them) |
 | Device or other IDs | Not collected |
 | Data encrypted in transit? | Yes: HTTPS only since #66 (`cleartextTrafficPermitted="false"`) |
-| Can users request data deletion? | Nothing to delete off-device; uninstalling deletes local data |
+| Can users request data deletion? | Nothing held by Sampai; uninstalling deletes local data, but a copy may stay in the user's own Google backup and be restored on reinstall |
 | OpenStreetMap edits | Optional user-generated content sent to OpenStreetMap; if reviewers ask, declare as "user content, shared, optional" |
 | Ads | None |
 | Foreground service type "location" | Navigation and track recording; needs the Play permissions declaration and a short video |
