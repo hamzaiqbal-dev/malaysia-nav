@@ -1,6 +1,6 @@
 # Sampai launch checklist
 
-Updated by the nightly run. Last update: Tue 15 Dec 2026.
+Updated by the nightly run. Last update: Wed 16 Dec 2026.
 Goal: a Google Play closed test, then a public launch. Background: `docs/my/AUDIT-2026-11-22.md` on `master`.
 
 Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
@@ -16,7 +16,7 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
 - 1 Dec: the nightly PRs #69–#76 are all green and checked to merge cleanly onto `master` one after another
   in number order, with no string regeneration conflicts. **(Hamza)** merge them in that order; nothing else is
   needed between merges.
-- 2–15 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
+- 2–16 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
   earlier macOS cancellations were runner capacity, re-run and passed). **(Hamza)** the whole queue is ready to
   merge in number order.
 
@@ -87,10 +87,14 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
   callback (finding 3). Or hide OSM login and editing for launch.
 - [x] HTTPS only (`cleartextTrafficPermitted="false"`, #66).
 - [ ] Privacy policy text names GitHub as the map host and the transfer outside Malaysia (finding 5, this PR #69).
+  16 Dec: it also said bookmarks, tracks, settings and search history stay only on the phone. Android backup copies
+  them to the user's own Google account, so the text (and `docs/my/LEGAL.md`) now says so. Malay needs a native check.
   Contact details still to be added **(Hamza)**.
 - [ ] Privacy policy at a public URL (Play and the App Store require one) **(Hamza)**: where to host it. Until
   then the iOS `privacy_url.txt` (#72) points at `privacy.html` on GitHub, which shows the HTML source.
-- [ ] Play Data safety form answers (drafted from the privacy policy).
+- [ ] **(Hamza)** Keep Android backup on (a new phone gets the bookmarks back; the policy now explains it) or turn it
+  off (`allowBackup`) so nothing leaves the phone. Default if you say nothing: keep it on.
+- [ ] Play Data safety form answers: drafted in `docs/my/LEGAL.md` section 5, to be entered in Play Console.
 - [ ] Store screenshots: none yet.
 - [ ] Crash reporting: none. Firebase Crashlytics needs Hamza's own `google-services.json` **(Hamza)**.
 - [ ] `SECURITY.md` and a dependency CVE list.
