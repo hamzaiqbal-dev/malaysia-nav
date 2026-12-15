@@ -784,3 +784,26 @@ APK: master run 49142860310 (expires 12 Jan 2027).
 
 Next run: same rule. If the queue merges, port the toll total in RM onto master's `TollTable` as one PR replacing
 #2/#27/#32/#35/#36/#43, or move `privacy.html`/`terms.html` to `data/`.
+
+## Nightly run 26: Wed 16 Dec, 01:47 MYT
+
+No merges or comments from Hamza since run 25. `master` (22e36f3c) unchanged and green; the weekly Sampai Monkey
+passed on 14 Dec. No new PR while #69–#76 wait, but real fixes inside the queue instead of checklist dates only.
+
+### PRs
+- #69 (7a9c3481): the in-app privacy policy and `LEGAL.md` said bookmarks, tracks, settings and search history stay
+  only on the phone. Wrong: `allowBackup` is on and `backup_content*.xml` include `bookmarks/` and `settings.ini`
+  (which also holds `UserQueries` and the last viewport), so Android copies them to the user's Google account.
+  Text corrected in English and Malay, plus iCloud sync on iOS; backup behaviour itself unchanged. Checklist
+  updated. CI green.
+- #75 (955a5043): the two lint fixes promised in review on 30 Nov and missed since: chip text from
+  `my_chip_label` (keeps the U+2009 thin space), `tools:ignore="InconsistentLayout"`. CI green, no new warnings.
+- #69–#76 still merge onto `master` in number order without conflicts (tested locally).
+
+Asked Hamza: keep Android backup on (default) or turn it off.
+
+APK: master run 49142860310 (expires 12 Jan 2027); #75 run 49607546787 (expires 14 Jan 2027).
+
+Next run: same queue rule, but spend the time reviewing the open PRs' code and the policy texts against what the
+app does, not only dating the checklist. If the queue merges, port the toll total in RM onto master's `TollTable`
+as one PR replacing #2/#27/#32/#35/#36/#43, or move `privacy.html`/`terms.html` to `data/`.
