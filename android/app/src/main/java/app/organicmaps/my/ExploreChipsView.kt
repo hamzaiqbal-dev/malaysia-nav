@@ -27,7 +27,7 @@ class ExploreChipsView @JvmOverloads constructor(context: Context, attrs: Attrib
         val inflater = LayoutInflater.from(context)
         for (chip in ExploreChips.ALL) {
             val view = inflater.inflate(R.layout.my_explore_chip, row, false) as TextView
-            view.text = chip.emoji + " " + context.getString(chip.labelRes)
+            view.text = context.getString(R.string.my_chip_label, chip.emoji, context.getString(chip.labelRes))
             view.setOnClickListener {
                 listener?.onChipClicked(ExploreChips.searchQuery(chip), ExploreChips.QUERY_LOCALE)
             }

@@ -81,4 +81,7 @@
   <string name="vk" translatable="false">VK</string>
 
   <string name="osm_credit" translatable="false">© OpenStreetMap contributors</string>
+
+  <!-- Sampai quick search chip: emoji, thin space, translated label. -->
+  <string name="my_chip_label" translatable="false">%1$s&#8201;%2$s</string>
 </resources>
