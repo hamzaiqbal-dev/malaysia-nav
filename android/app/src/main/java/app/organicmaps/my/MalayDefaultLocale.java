@@ -1,8 +1,11 @@
 package app.organicmaps.my;
 
+import android.app.LocaleManager;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Resources;
+import android.os.Build;
+import android.os.LocaleList;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
@@ -47,12 +50,19 @@ public final class MalayDefaultLocale
       return;
     prefs.edit().putBoolean(KEY_APPLIED, true).apply();
 
-    if (!AppCompatDelegate.getApplicationLocales().isEmpty())
-      return;
-
     @Nullable
     final Locale device = ConfigurationCompat.getLocales(Resources.getSystem().getConfiguration()).get(0);
-    if (device != null && shouldUseMalay(device.getLanguage(), device.getCountry()))
+    if (device == null || !shouldUseMalay(device.getLanguage(), device.getCountry()))
+      return;
+
+    // On Android 13+ AppCompatDelegate ignores the call until an activity exists, so ask the system directly.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+    {
+      final LocaleManager manager = context.getSystemService(LocaleManager.class);
+      if (manager.getApplicationLocales().isEmpty())
+        manager.setApplicationLocales(LocaleList.forLanguageTags(MALAY));
+    }
+    else if (AppCompatDelegate.getApplicationLocales().isEmpty())
       AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(MALAY));
   }
 
