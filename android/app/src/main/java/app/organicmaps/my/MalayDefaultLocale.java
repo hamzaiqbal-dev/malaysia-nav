@@ -1,11 +1,17 @@
 package app.organicmaps.my;
 
+import android.app.LocaleManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.content.res.Resources;
+import android.os.Build;
+import android.os.LocaleList;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.appcompat.app.AppLocalesMetadataHolderService;
 import androidx.core.os.ConfigurationCompat;
 import androidx.core.os.LocaleListCompat;
 import androidx.preference.PreferenceManager;
@@ -47,12 +53,25 @@ public final class MalayDefaultLocale
       return;
     prefs.edit().putBoolean(KEY_APPLIED, true).apply();
 
-    if (!AppCompatDelegate.getApplicationLocales().isEmpty())
-      return;
-
     @Nullable
     final Locale device = ConfigurationCompat.getLocales(Resources.getSystem().getConfiguration()).get(0);
-    if (device != null && shouldUseMalay(device.getLanguage(), device.getCountry()))
+    if (device == null || !shouldUseMalay(device.getLanguage(), device.getCountry()))
+      return;
+
+    // On Android 13+ AppCompatDelegate ignores the call until an activity exists, so ask the system directly.
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+    {
+      final LocaleManager manager = context.getSystemService(LocaleManager.class);
+      if (!manager.getApplicationLocales().isEmpty())
+        return;
+      // Until this component is enabled, the first activity makes AppCompat overwrite the app language with the one
+      // it stored on Android 12 and older, which is empty on a first start.
+      context.getPackageManager().setComponentEnabledSetting(
+          new ComponentName(context, AppLocalesMetadataHolderService.class),
+          PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+      manager.setApplicationLocales(LocaleList.forLanguageTags(MALAY));
+    }
+    else if (AppCompatDelegate.getApplicationLocales().isEmpty())
       AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(MALAY));
   }
 
