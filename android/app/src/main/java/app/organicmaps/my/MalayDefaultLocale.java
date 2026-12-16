@@ -52,6 +52,7 @@ public final class MalayDefaultLocale
 
     @Nullable
     final Locale device = ConfigurationCompat.getLocales(Resources.getSystem().getConfiguration()).get(0);
+    android.util.Log.i("LOCALECHECK", "first start, device=" + device);
     if (device == null || !shouldUseMalay(device.getLanguage(), device.getCountry()))
       return;
 
@@ -61,6 +62,7 @@ public final class MalayDefaultLocale
       final LocaleManager manager = context.getSystemService(LocaleManager.class);
       if (manager.getApplicationLocales().isEmpty())
         manager.setApplicationLocales(LocaleList.forLanguageTags(MALAY));
+      android.util.Log.i("LOCALECHECK", "framework now " + manager.getApplicationLocales());
     }
     else if (AppCompatDelegate.getApplicationLocales().isEmpty())
       AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(MALAY));
