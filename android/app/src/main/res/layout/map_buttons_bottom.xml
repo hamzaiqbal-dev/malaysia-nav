@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
+<!-- Not a RelativeLayout: with bottom-aligned children it fills the screen and the map moves the OSM credit off it. -->
+<LinearLayout
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   xmlns:tools="http://schemas.android.com/tools"
   android:id="@+id/map_buttons_bottom"
   android:layout_width="match_parent"
-  android:layout_height="wrap_content">
+  android:layout_height="wrap_content"
+  android:orientation="vertical">
   <!-- Sampai quick search chips (app.organicmaps.my.ExploreChips), above the button row. -->
   <app.organicmaps.my.ExploreChipsView
     android:id="@+id/my_explore_chips"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_above="@+id/map_buttons_bottom_row"
     android:layout_marginBottom="@dimen/margin_half"
     android:clipChildren="false"
     android:visibility="gone"
@@ -22,7 +23,7 @@
     style="@style/MwmWidget.MapButton.Bottom"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_alignParentBottom="true"
+    android:layout_gravity="center_horizontal"
     android:clipChildren="false"
     android:clipToPadding="false">
     <include
@@ -54,4 +55,4 @@
       app:layout_constraintBottom_toBottomOf="parent"
       app:layout_constraintEnd_toEndOf="parent" />
   </androidx.constraintlayout.widget.ConstraintLayout>
-</RelativeLayout>
+</LinearLayout>

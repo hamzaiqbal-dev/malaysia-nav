@@ -51,6 +51,9 @@ import java.util.Map;
 
 public class MapButtonsController extends Fragment
 {
+  // Same threshold as the layout-h400dp resources, which leave room for the chips row.
+  private static final int MIN_HEIGHT_FOR_CHIPS_DP = 400;
+
   Map<MapButtons, View> mButtonsMap;
   private View mFrame;
   private View mInnerLeftButtonsFrame;
@@ -131,8 +134,9 @@ public class MapButtonsController extends Fragment
       mToggleMapLayerButton.setVisibility(View.VISIBLE);
     }
     final ExploreChipsView exploreChips = mFrame.findViewById(R.id.my_explore_chips);
-    // Portrait only: the landscape layout has no chips row.
-    if (exploreChips != null)
+    // Portrait only: the landscape layout has no chips row. In a short split-screen window the row would cover the
+    // my position button.
+    if (exploreChips != null && getResources().getConfiguration().screenHeightDp >= MIN_HEIGHT_FOR_CHIPS_DP)
     {
       exploreChips.setListener(this::onExploreChipClicked);
       exploreChips.setVisibility(View.VISIBLE);
