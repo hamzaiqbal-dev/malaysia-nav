@@ -45651,3 +45651,77 @@ en = Internet terminal
 comment = About dialog: %@ placeholders are paths to license files. Preserve the Qt company name.
 tags = qt
 en = Qt 6 (C) The Qt Company Ltd. and other contributors. License texts: %@ and %@.
+
+[[Sampai quick search chips]]
+
+[my_chip_fuel]
+comment = Quick search chip on the map (petrol stations). Keep to one short word.
+tags = android-app
+en = Petrol
+ms = Minyak
+zh-Hans = 加油站
+zh-Hant = 加油站
+
+[my_chip_surau]
+comment = Quick search chip on the map (mosques and prayer rooms). Keep to one short word.
+tags = android-app
+en = Surau
+ms = Surau
+zh-Hans = 祈祷室
+zh-Hant = 祈禱室
+
+[my_chip_mamak]
+comment = Quick search chip on the map (restaurants). Keep to one short word.
+tags = android-app
+en = Mamak
+ms = Mamak
+zh-Hans = 嘛嘛档
+zh-Hant = 嘛嘛檔
+
+[my_chip_parking]
+comment = Quick search chip on the map (parking). Keep to one short word.
+tags = android-app
+en = Parking
+ms = Parkir
+zh-Hans = 停车场
+zh-Hant = 停車場
+
+[my_chip_ev]
+comment = Quick search chip on the map (EV chargers). Keep to one short word.
+tags = android-app
+en = EV
+ms = EV
+zh-Hans = 充电站
+zh-Hant = 充電站
+
+[my_chip_clinic]
+comment = Quick search chip on the map (clinics). Keep to one short word.
+tags = android-app
+en = Clinic
+ms = Klinik
+zh-Hans = 诊所
+zh-Hant = 診所
+
+[my_chip_rest_area]
+comment = Quick search chip on the map (highway rest areas). Keep to one short word.
+tags = android-app
+en = R&R
+ms = R&R
+zh-Hans = 休息站
+zh-Hant = 休息站
+
+[my_chip_toilet]
+comment = Quick search chip on the map (toilets). Keep to one short word.
+tags = android-app
+en = Toilets
+ms = Tandas
+zh-Hans = 厕所
+zh-Hant = 廁所
+
+[my_chip_atm]
+comment = Quick search chip on the map (ATMs). Keep to one short word.
+tags = android-app
+en = ATM
+ms = ATM
+zh-Hans = ATM
+zh-Hant = ATM
