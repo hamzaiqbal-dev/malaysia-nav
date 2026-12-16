@@ -1,6 +1,6 @@
 # Sampai launch checklist
 
-Updated by the nightly run. Last update: Wed 16 Dec 2026.
+Updated by the nightly run. Last update: Thu 17 Dec 2026.
 Goal: a Google Play closed test, then a public launch. Background: `docs/my/AUDIT-2026-11-22.md` on `master`.
 
 Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
@@ -16,7 +16,10 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
 - 1 Dec: the nightly PRs #69–#76 are all green and checked to merge cleanly onto `master` one after another
   in number order, with no string regeneration conflicts. **(Hamza)** merge them in that order; nothing else is
   needed between merges.
-- 2–16 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
+- 17 Dec: **no APK built so far contains any Malay.** `ms` was missing from `supportedLocalizations`
+  (`android/gradle.properties`), so Gradle dropped the Malay strings and the app was always in English, `master`
+  included. Fixed in #73, so #73 is the PR that matters most. Until it merges, test Malay with #73's APK.
+- 2–17 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
   earlier macOS cancellations were runner capacity, re-run and passed). **(Hamza)** the whole queue is ready to
   merge in number order.
 
@@ -60,7 +63,8 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
   default (`Framework::Load3dMode` falls back to on; tilt applies in navigation follow mode). Only power saving
   turns them off.
 - [ ] Language choice in Settings: an English (Malaysia) phone is switched to Malay on every start (finding 9).
-  Fixed in #73: Malay on the first start only, plus Settings > General > App language.
+  Fixed in #73: Malay on the first start only, plus Settings > General > App language. 17 Dec: #73 now also ships the
+  Malay strings (see above) and makes the first-start switch work on Android 13 and newer, where it did nothing.
 - [ ] Malay voice guidance: fixed in #74 (generated `ms.json`, Bahasa Melayu in the voice list), waiting for merge; supersedes #8 (finding 6).
 
 ## 3. Malaysian features
@@ -68,7 +72,8 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
 - [x] Toll plaza data file, PLUS plazas from OSM, all rates TBC (#59). Not used by the app yet.
 - [x] Malaysian search categories and brands in Malay, English, Chinese and Tamil (#68).
 - [ ] Quick search chips on the map (Minyak, Surau, Mamak, Parkir, EV, Klinik, R&R, Tandas, ATM): #75, waiting
-  for merge; supersedes #6.
+  for merge; supersedes #6. 17 Dec: fixed the chips row pushing the scale ruler and the OpenStreetMap credit off the
+  screen and the button row to the left; 48dp touch targets. Checked on an emulator.
 - [ ] Toll total in RM on the route preview and HUD (was #2/#35/#43 in the old stack; needs porting on #59's data).
 - [ ] Speed cameras: the upstream engine already warns from OpenStreetMap `highway=speed_camera` points; how many
   Malaysian AES/AWAS cameras OSM has is not checked yet.
