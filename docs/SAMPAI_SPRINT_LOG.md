@@ -807,3 +807,30 @@ APK: master run 49142860310 (expires 12 Jan 2027); #75 run 49607546787 (expires 
 Next run: same queue rule, but spend the time reviewing the open PRs' code and the policy texts against what the
 app does, not only dating the checklist. If the queue merges, port the toll total in RM onto master's `TollTable`
 as one PR replacing #2/#27/#32/#35/#36/#43, or move `privacy.html`/`terms.html` to `data/`.
+
+## Nightly run 27: Thu 17 Dec, 01:47 MYT
+
+No merges or comments from Hamza since run 26. `master` (22e36f3c) unchanged. Reviewed the queue's code, as planned;
+found three real bugs that green CI had missed. #69–#76 all green and still merge onto `master` in number order.
+
+### PRs
+- #73: `ms` was missing from `supportedLocalizations` (`android/gradle.properties`), so **no APK ever contained the
+  Malay strings**, `master` included. Added, with a unit test. Also, the first-start switch to Malay did nothing on
+  Android 13+: AppCompat ignores the call before an activity exists, and its one-time sync then resets a language set
+  through `LocaleManager`, until its holder component is enabled. Fixed. Emulator (en-MY phone): Android 15 before
+  English, after Malay; Android 12 Malay; on 15, a later switch to English is kept.
+- #75: the port of #6 had lost the fixes of the old `fix/map-buttons-height` branch. The bottom frame filled the
+  screen, which pushed the ruler and the OpenStreetMap credit off it (ODbL), and the button row stuck to the left.
+  Fixed, chips hidden in windows under 400dp high, 48dp touch targets and screen-reader labels restored. Emulator walk
+  without crash or ANR, run before the touch target commit; screenshots on `ci/smoke-screens-75`.
+- #69: launch checklist updated.
+
+Emulator checks work without a PR: push a `ci/verify-*` branch with #45's `android-smoke.yaml` on a `push` trigger
+(about 20 min). `ci/verify-chips` and `ci/verify-locale` are leftovers; deleting branches is refused here (403).
+When porting from the old stack, diff against `ci/sprint-rollup`, not only the original PR.
+
+APK to test: #73 run 49877064939 (Malay, expires 15 Jan 2027). #75 run 49869275634 (chips, English only until #73
+merges). `master` run 49142860310 (English only, expires 12 Jan 2027).
+
+Next run: same queue rule. Some labels are still English in Malay mode (Bookmarks, My Position, Zoom in/out, Map Styles
+and Layers): after #73 merges, fill the missing `ms` strings as one strings PR. Also review #70–#72 and #74 the same way.
