@@ -96,7 +96,8 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
 
     if (mCurrentLanguage != null && mCurrentLanguage.downloaded)
     {
-      setLanguage(mCurrentLanguage);
+      TtsPlayer.setEnabled(true);
+      updateTts();
       return true;
     }
 
@@ -274,7 +275,7 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
     mTtsPrefLanguages.setEntries(entries);
     mTtsPrefLanguages.setEntryValues(values);
 
-    mCurrentLanguage = TtsPlayer.getSelectedLanguage(languages);
+    mCurrentLanguage = TtsPlayer.INSTANCE.getLanguage();
     final boolean available = (mCurrentLanguage != null && mCurrentLanguage.downloaded);
     mTtsPrefEnabled.setChecked(available && TtsPlayer.isEnabled());
     mTtsPrefLanguages.setVisible(available && TtsPlayer.isEnabled());
