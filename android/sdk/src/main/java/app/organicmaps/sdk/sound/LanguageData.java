@@ -1,7 +1,11 @@
 package app.organicmaps.sdk.sound;
 
 import android.speech.tts.TextToSpeech;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import java.util.List;
 import java.util.Locale;
+import java.util.function.Predicate;
 
 /**
  * {@code LanguageData} describes single voice language managed by {@link TtsPlayer}.
@@ -42,6 +46,28 @@ public class LanguageData
       throw new NotAvailableException(locale);
 
     downloaded = (status >= TextToSpeech.LANG_AVAILABLE);
+  }
+
+  /** The user's pick if its voice is downloaded, then the app language, then English. */
+  @Nullable
+  static LanguageData choose(@NonNull String pickedCode, @NonNull Locale appLocale, @NonNull List<LanguageData> langs)
+  {
+    LanguageData res = findDownloaded(langs, lang -> lang.matchesInternalCode(pickedCode));
+    if (res == null)
+      res = findDownloaded(langs, lang -> lang.matchesLocale(appLocale));
+    if (res == null)
+      res = findDownloaded(langs, lang -> lang.matchesLocale(Locale.US));
+    return res;
+  }
+
+  @Nullable
+  private static LanguageData findDownloaded(@NonNull List<LanguageData> langs,
+                                             @NonNull Predicate<LanguageData> matcher)
+  {
+    for (LanguageData lang : langs)
+      if (lang.downloaded && matcher.test(lang))
+        return lang;
+    return null;
   }
 
   boolean matchesLocale(Locale locale)

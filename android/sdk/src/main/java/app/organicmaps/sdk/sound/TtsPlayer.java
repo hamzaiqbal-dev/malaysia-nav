@@ -8,7 +8,6 @@ import android.os.Looper;
 import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
-import android.text.TextUtils;
 import android.util.Pair;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -31,17 +30,16 @@ import java.util.concurrent.atomic.AtomicInteger;
  * unsupported voices are excluded.
  * <p>
  * At startup we check whether currently selected language is in our list of supported voices and its data is
- * downloaded. If not, we check system default locale. If failed, the same check is made for English language. Finally,
- * if mentioned checks fail we manually disable TTS, so the user must go to the settings and select preferred voice
- * language by hand. <p> If no core supported languages can be used by the system, TTS is locked down and can not be
- * enabled and used.
+ * downloaded. If not, we check the app's current locale. If failed, the same check is made for English language.
+ * Finally, if mentioned checks fail we manually disable TTS, so the user must go to the settings and select preferred
+ * voice language by hand. <p> If no core supported languages can be used by the system, TTS is locked down and can not
+ * be enabled and used.
  */
 public enum TtsPlayer
 {
   INSTANCE;
 
   private static final String TAG = TtsPlayer.class.getSimpleName();
-  private static final Locale DEFAULT_LOCALE = Locale.US;
   private static final float SPEECH_RATE = 1.0f;
   private static final int TTS_SPEAK_DELAY_MILLIS = 50;
   private static final String TTS_SILENT_UTTERANCE_ID = "SILENT_DELAY";
@@ -117,6 +115,12 @@ public enum TtsPlayer
   // Engine is ready and a downloaded, OM-supported voice language is selected.
   // Reflects the result of the latest refreshLanguages() pass.
   private boolean mHasUsableLanguage;
+  // Language in use: the one picked by the user, or else the one that follows the app language.
+  @Nullable
+  private LanguageData mLanguage;
+  // App locale at the latest refreshLanguages() pass.
+  @Nullable
+  private Locale mAppLocale;
 
   public enum State
   {
@@ -134,66 +138,31 @@ public enum TtsPlayer
 
   TtsPlayer() {}
 
-  private static @Nullable LanguageData findSupportedLanguage(String internalCode, List<LanguageData> langs)
+  private void applyLanguage(@NonNull LanguageData lang)
   {
-    if (TextUtils.isEmpty(internalCode))
-      return null;
-
-    for (LanguageData lang : langs)
-      if (lang.matchesInternalCode(internalCode))
-        return lang;
-
-    return null;
-  }
-
-  private static @Nullable LanguageData findSupportedLanguage(Locale locale, List<LanguageData> langs)
-  {
-    if (locale == null)
-      return null;
-
-    for (LanguageData lang : langs)
-      if (lang.matchesLocale(locale))
-        return lang;
-
-    return null;
-  }
-
-  private boolean setLanguageInternal(@NonNull LanguageData lang)
-  {
+    mLanguage = lang;
     mTts.setLanguage(lang.locale);
     nativeSetTurnNotificationsLocale(lang.internalCode);
+  }
+
+  /** Applies and remembers the language picked by the user. */
+  public void setLanguage(@NonNull LanguageData lang)
+  {
+    applyLanguage(lang);
     Config.TTS.setLanguage(lang.internalCode);
-
-    return true;
   }
 
-  public boolean setLanguage(LanguageData lang)
+  /** The language in use, or null if no voice can be used. */
+  public @Nullable LanguageData getLanguage()
   {
-    return (lang != null && setLanguageInternal(lang));
+    return mHasUsableLanguage ? mLanguage : null;
   }
 
-  private static @Nullable LanguageData getDefaultLanguage(List<LanguageData> langs)
+  /** Call when the UI is created: changing the app language does not restart the process. */
+  public void refreshLanguagesIfLocaleChanged()
   {
-    LanguageData res;
-
-    Locale defLocale = Locale.getDefault();
-    if (defLocale != null)
-    {
-      res = findSupportedLanguage(defLocale, langs);
-      if (res != null && res.downloaded)
-        return res;
-    }
-
-    res = findSupportedLanguage(DEFAULT_LOCALE, langs);
-    if (res != null && res.downloaded)
-      return res;
-
-    return null;
-  }
-
-  public static @Nullable LanguageData getSelectedLanguage(List<LanguageData> langs)
-  {
-    return findSupportedLanguage(Config.TTS.getLanguage(), langs);
+    if (isReady() && !Locale.getDefault().equals(mAppLocale))
+      refreshLanguages();
   }
 
   private void lockDown()
@@ -445,17 +414,10 @@ public enum TtsPlayer
       return null;
     }
 
-    LanguageData res = getSelectedLanguage(outList);
-    if (res == null || !res.downloaded)
-      // Selected locale is not available or not downloaded
-      res = getDefaultLanguage(outList);
-
-    if (res == null || !res.downloaded)
-    {
-      // Default locale can not be used too
+    mAppLocale = Locale.getDefault();
+    final LanguageData res = LanguageData.choose(Config.TTS.getLanguage(), mAppLocale, outList);
+    if (res == null)
       Config.TTS.setEnabled(false);
-      return null;
-    }
 
     return res;
   }
@@ -468,7 +430,8 @@ public enum TtsPlayer
 
     LanguageData lang = refreshLanguagesInternal(res);
     mHasUsableLanguage = lang != null;
-    setLanguage(lang);
+    if (lang != null)
+      applyLanguage(lang);
 
     setEnabled(Config.TTS.isEnabled());
     notifyStateChanged();

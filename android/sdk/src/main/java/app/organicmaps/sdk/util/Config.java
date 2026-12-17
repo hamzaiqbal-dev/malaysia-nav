@@ -481,7 +481,8 @@ public final class Config
     interface Keys
     {
       String ENABLED = "TtsEnabled";
-      String LANGUAGE = "TtsLanguage";
+      // Not the old "TtsLanguage": that one also holds languages the app picked by itself.
+      String LANGUAGE = "TtsPickedLanguage";
       String VOLUME = "TtsVolume";
       String STREETS = "TtsStreetNames";
     }
