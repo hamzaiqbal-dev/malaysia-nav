@@ -6,6 +6,7 @@ import androidx.annotation.Nullable;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Predicate;
+import java.util.function.ToIntFunction;
 
 /**
  * {@code LanguageData} describes single voice language managed by {@link TtsPlayer}.
@@ -26,7 +27,8 @@ public class LanguageData
   public final String internalCode;
   public final boolean downloaded;
 
-  LanguageData(String line, String name, TextToSpeech tts) throws NotAvailableException, IllegalArgumentException
+  LanguageData(String line, String name, ToIntFunction<Locale> availability)
+      throws NotAvailableException, IllegalArgumentException
   {
     this.name = name;
 
@@ -40,8 +42,8 @@ public class LanguageData
     String country = (parts.length > 1 ? parts[1] : "");
     locale = new Locale(language, country);
 
-    // tts.isLanguageAvailable() may throw IllegalArgumentException if the TTS is corrupted internally.
-    int status = tts.isLanguageAvailable(locale);
+    // TextToSpeech.isLanguageAvailable() may throw IllegalArgumentException if the TTS is corrupted internally.
+    int status = availability.applyAsInt(locale);
     if (status < TextToSpeech.LANG_MISSING_DATA)
       throw new NotAvailableException(locale);
 

@@ -385,7 +385,7 @@ public enum TtsPlayer
     {
       try
       {
-        outList.add(new LanguageData(langNamePair.first, langNamePair.second, mTts));
+        outList.add(new LanguageData(langNamePair.first, langNamePair.second, mTts::isLanguageAvailable));
       }
       catch (LanguageData.NotAvailableException ex)
       {

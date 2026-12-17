@@ -2,9 +2,6 @@ package app.organicmaps.sdk.sound;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import android.speech.tts.TextToSpeech;
 import java.util.List;
@@ -18,10 +15,8 @@ public class LanguageDataTest
 
   private static LanguageData language(String code, boolean downloaded) throws LanguageData.NotAvailableException
   {
-    final TextToSpeech tts = mock(TextToSpeech.class);
-    when(tts.isLanguageAvailable(any()))
-        .thenReturn(downloaded ? TextToSpeech.LANG_AVAILABLE : TextToSpeech.LANG_MISSING_DATA);
-    return new LanguageData(code, code, tts);
+    final int status = downloaded ? TextToSpeech.LANG_AVAILABLE : TextToSpeech.LANG_MISSING_DATA;
+    return new LanguageData(code, code, locale -> status);
   }
 
   private static String choose(String pickedCode, Locale appLocale, LanguageData... langs)
