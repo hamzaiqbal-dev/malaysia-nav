@@ -1,0 +1,86 @@
+name: Android Smoke
+on:
+  push:
+    branches: [ci/verify-voice]
+
+env:
+  JAVA_HOME: /usr/lib/jvm/temurin-21-jdk-amd64  # Java 21 is required by Android Gradle plugin lint
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Walk the app on an emulator
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
+    steps:
+      - name: Install build tools and dependencies
+        shell: bash
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ninja-build
+
+      - name: Checkout sources
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 200 # Needed for versioning script
+
+      - name: Parallel submodules checkout
+        shell: bash
+        run: git submodule update --depth 1 --init --recursive --jobs=$(($(nproc) * 20))
+
+      - name: Configure ccache
+        uses: hendrikmuhs/ccache-action@v1.2.24
+        with:
+          key: ${{ github.workflow }}
+          save: false
+
+      - name: Compile
+        shell: bash
+        working-directory: android
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+        run: |
+          D=sdk/src/main/java/app/organicmaps/sdk
+          git fetch --depth 1 origin 318d279dd95c4f1b72ea64a68700e8f572f22aaa
+          addlog() {
+            sed -i 's|^\( *\)nativeSetTurnNotificationsLocale(lang.internalCode);|&\n\1android.util.Log.i("TTSCHECK", "voice=" + lang.internalCode + " app=" + Locale.getDefault());|' $D/sound/TtsPlayer.java
+            sed -i 's|^\( *\)downloaded = (status.*|&\n\1android.util.Log.i("TTSCHECK", "engine " + internalCode + " status=" + status);|' $D/sound/LanguageData.java
+            grep -c TTSCHECK $D/sound/TtsPlayer.java $D/sound/LanguageData.java
+          }
+          addlog
+          ./gradlew -Px86_64 assembleGoogleDebug
+          cp $(find app/build/outputs/apk -name '*.apk' | head -1) ../after.apk
+          for f in $D/sound/TtsPlayer.java $D/sound/LanguageData.java $D/util/Config.java app/src/main/java/app/organicmaps/MwmActivity.java app/src/main/java/app/organicmaps/settings/VoiceInstructionsSettingsFragment.java; do
+            git show 318d279dd95c4f1b72ea64a68700e8f572f22aaa:android/$f > $f
+          done
+          addlog
+          ./gradlew -Px86_64 assembleGoogleDebug
+          cp $(find app/build/outputs/apk -name '*.apk' | head -1) ../before.apk
+
+      - name: Free disk space for emulator
+        run: |
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /opt/ghc
+          sudo rm -rf /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force > /dev/null
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Check on Android 15
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          script: bash tools/android/voice_check.sh
