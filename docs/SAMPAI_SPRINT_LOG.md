@@ -834,3 +834,27 @@ merges). `master` run 49142860310 (English only, expires 12 Jan 2027).
 
 Next run: same queue rule. Some labels are still English in Malay mode (Bookmarks, My Position, Zoom in/out, Map Styles
 and Layers): after #73 merges, fill the missing `ms` strings as one strings PR. Also review #70–#72 and #74 the same way.
+
+## Nightly run 28: Fri 18 Dec, 01:47 MYT
+
+No merges or comments from Hamza since run 27. `master` (22e36f3c) unchanged. Reviewed #70, #72 and #74 as planned, and
+read #71's text; #74 had one real bug, the others need no change. #69–#76 still merge onto `master` in number order.
+
+### PRs
+- #74 (2a9aea55, 5b07f8e2): the voice picked automatically at startup was saved as if the user had chosen it, so a phone
+  that first ran in English kept English directions after the app switched to Malay. Now only a language picked in
+  Settings is saved, and the voice follows the app language without a restart. Android 15 emulator, merged with #73:
+  voice `en` before, `ms` after. Voice Settings screen not walked through. Android checks green; the CMake and iOS runs
+  were still queued at log time (only Java changed since their last green run): check them first next time.
+- #69 (d8aab491): launch checklist updated. Android checks green.
+
+All eight PRs in one APK: branch `ci/preview-queue` (not for merging), run 50123066548, expires 16 Jan 2027.
+`master` run 49142860310 (English only, expires 12 Jan 2027).
+
+`ci/verify-voice` is a leftover check branch. The sdk module's Mockito cannot mock `TextToSpeech`; avoid mocking it.
+
+Next run: after #73 merges, port the missing Malay strings: 383 of 568 Android strings have none, 372 of them are
+translated in `ci/sprint-rollup` (fix the `sampai.my` link in there; take #11's wordings). Use one word for bookmarks:
+the FAQ (#71) and old stack say "tanda buku", the privacy page and store texts "penanda buku". The FAQ's Malay text
+names the button "Report a bug" in English: change it when that string is translated. Rebuild `ci/preview-queue` when
+the queue changes.
