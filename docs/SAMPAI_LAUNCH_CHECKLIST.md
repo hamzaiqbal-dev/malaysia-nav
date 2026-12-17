@@ -1,6 +1,6 @@
 # Sampai launch checklist
 
-Updated by the nightly run. Last update: Thu 17 Dec 2026.
+Updated by the nightly run. Last update: Fri 18 Dec 2026.
 Goal: a Google Play closed test, then a public launch. Background: `docs/my/AUDIT-2026-11-22.md` on `master`.
 
 Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
@@ -19,7 +19,9 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
 - 17 Dec: **no APK built so far contains any Malay.** `ms` was missing from `supportedLocalizations`
   (`android/gradle.properties`), so Gradle dropped the Malay strings and the app was always in English, `master`
   included. Fixed in #73, so #73 is the PR that matters most. Until it merges, test Malay with #73's APK.
-- 2–17 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
+- 18 Dec: #73 alone does not finish Malay: 383 of the 568 Android texts have no Malay translation yet and show in
+  English. 372 of them are already translated in the old stack and get ported as one PR after #73 merges.
+- 2–18 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
   earlier macOS cancellations were runner capacity, re-run and passed). **(Hamza)** the whole queue is ready to
   merge in number order.
 
@@ -66,6 +68,8 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
   Fixed in #73: Malay on the first start only, plus Settings > General > App language. 17 Dec: #73 now also ships the
   Malay strings (see above) and makes the first-start switch work on Android 13 and newer, where it did nothing.
 - [ ] Malay voice guidance: fixed in #74 (generated `ms.json`, Bahasa Melayu in the voice list), waiting for merge; supersedes #8 (finding 6).
+  18 Dec: #74 now also makes the voice follow the app language. Before, a phone that had once run Sampai in English
+  kept English directions after switching to Malay. Checked on an Android 15 emulator.
 
 ## 3. Malaysian features
 
