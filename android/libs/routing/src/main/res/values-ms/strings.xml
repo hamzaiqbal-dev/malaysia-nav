@@ -39,4 +39,9 @@
     <string name="downloader_mwm_migration_dialog">Untuk membuat laluan, anda perlu mengemas kini semua peta dan kemudian merancang laluan sekali lagi.</string>
     <string name="navigation_stop_button">Henti</string>
     <string name="ok">OK</string>
+
+    <!-- SECTION: Bookmark types used for sorting -->
+    <string name="transit_not_found">Navigasi transit rel di wilayah ini belum tersedia</string>
+    <string name="dialog_pedestrian_route_is_long_header">Laluan transit rel tidak ditemui</string>
+    <string name="dialog_pedestrian_route_is_long_message">Sila pilih titik mula atau akhir yang lebih hampir dengan stesen</string>
 </resources>
