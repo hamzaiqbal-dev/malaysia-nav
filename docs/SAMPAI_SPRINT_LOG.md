@@ -858,3 +858,28 @@ translated in `ci/sprint-rollup` (fix the `sampai.my` link in there; take #11's 
 the FAQ (#71) and old stack say "tanda buku", the privacy page and store texts "penanda buku". The FAQ's Malay text
 names the button "Report a bug" in English: change it when that string is translated. Rebuild `ci/preview-queue` when
 the queue changes.
+
+## Nightly run 29: Sat 19 Dec, 01:47 MYT
+
+No merges or comments from Hamza since run 28. `master` (22e36f3c) unchanged. Hamza has merged nothing for four
+weeks, so the Malay strings port went ahead without waiting for #73.
+
+### PRs
+- #77 (new, `strings/ms-android`): 395 Malay texts ported from `ci/sprint-rollup` with #11's wordings, "penanda buku"
+  for bookmarks, `sampai.my` link and email dropped. Placeholders and links checked against English. Conflicts with #73
+  and #75 only in the generated `values-ms/strings.xml` (`strings.txt` merges cleanly): after they merge, rebase #77 and
+  regenerate. 14 Android texts still have no Malay (donation tips, `translated_om_site_url`, two plurals, About credit
+  and licences title). Android checks green.
+- #71 (832afe14): FAQ Malay text uses "penanda buku" and "Lapor pepijat".
+- #74: macOS and iOS jobs cancelled twice for lack of macOS runners (no code cause); re-run again, still queued at log
+  time.
+- #69: launch checklist updated.
+
+`ci/preview-queue` now also holds #77: run 50355733322 (all of #69–#77, Malay), expires 17 Jan 2027. It does not have
+#71's new commit (FAQ only). `master` run 49142860310 (English only, expires 12 Jan 2027).
+
+Twine needs `git submodule update --init tools/python/twine`; the regen script also writes an untracked
+`qt/translations/ms/` on master: delete it, it belongs to #76.
+
+Next run: check #74's macOS/iOS re-runs. If the queue merges, rebase #77. Otherwise translate the 14 leftover texts
+(drop the donation tips from the app first) or check the Malay UI on the emulator with a `ci/verify-*` branch.
