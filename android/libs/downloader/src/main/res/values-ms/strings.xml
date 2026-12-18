@@ -2,5 +2,6 @@
 <resources>
 
     <!-- SECTION: Strings for downloading map from search -->
+    <string name="common_check_internet_connection_dialog">Sila pastikan peranti anda disambungkan ke Internet.</string>
     <string name="downloader_no_space_title">Ruang tidak mencukupi</string>
 </resources>
