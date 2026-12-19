@@ -971,26 +971,11 @@
 /* App Tip #00 */
 "app_tip_00" = "Obrigado por utilizar os nossos mapas construídos pela comunidade!";
 
-/* App tip #01 */
-"app_tip_01" = "Com suas doações e apoio, podemos criar o melhor mapa do mundo!";
-
-/* App tip #02 */
-"app_tip_02" = "Gosta do nosso aplicativo? Por favor, doe para apoiar o desenvolvimento! Ainda não gostou? Informe-nos, que consertaremos!";
-
-/* App tip #03 */
-"app_tip_03" = "Se conhece algum desenvolvedor de software, pode pedir-lhe que implemente um recurso de que precisa.";
-
 /* App tip #04 */
 "app_tip_04" = "Toque em qualquer parte do mapa para selecionar qualquer coisa. Toque demoradamente para ocultar e voltar a mostrar a interface.";
 
 /* App tip #05 */
 "app_tip_05" = "Sabia que sua posição atual no mapa pode ser selecionada?";
-
-/* App tip #06 */
-"app_tip_06" = "Pode ajudar a traduzir nosso aplicativo para o seu idioma.";
-
-/* App tip #07 */
-"app_tip_07" = "Nosso aplicativo foi desenvolvido por alguns entusiastas e pela comunidade.";
 
 /* App tip #08 */
 "app_tip_08" = "Pode corrigir e melhorar facilmente os dados do mapa.";
