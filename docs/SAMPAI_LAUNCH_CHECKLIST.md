@@ -1,6 +1,6 @@
 # Sampai launch checklist
 
-Updated by the nightly run. Last update: Sat 19 Dec 2026.
+Updated by the nightly run. Last update: Sun 20 Dec 2026.
 Goal: a Google Play closed test, then a public launch. Background: `docs/my/AUDIT-2026-11-22.md` on `master`.
 
 Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
@@ -25,7 +25,7 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
   only in the generated `values-ms/strings.xml` with #73 and #75. **(Hamza)** merge #77 after #75; the nightly run
   rebases and regenerates it once they're in. All of #69–#77 in one APK: branch `ci/preview-queue`,
   run [50355733322](https://github.com/hamzaiqbal-dev/malaysia-nav/actions/runs/50355733322), expires 17 Jan 2027.
-- 2–19 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
+- 2–20 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
   earlier macOS cancellations were runner capacity, re-run and passed). **(Hamza)** the whole queue is ready to
   merge in number order.
 
@@ -48,6 +48,9 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
 - [ ] **(Hamza)** App Store Connect: review contact (name, email, phone), copyright holder (#72 says
   `2026 Hamza Iqbal`; change it if a company publishes), and keywords (kept out of git, as upstream does).
 - [x] Donate, crowdfunding and Organic Maps community links removed (#62).
+- [ ] The voice test in Settings still read out upstream tips asking for donations and translators: dropped in
+  #78 (independent of the queue, merges cleanly with it). The hidden donation code (`DonationView`, menu entry
+  that shows only with a donate URL) is still in the app, dormant.
 - [x] `applicationId` `com.sampai.maps` (#55). Can't change after the first Play upload.
 - [x] Open-source licences screen credits Organic Maps and third-party libraries; "© OpenStreetMap contributors" on
   the map; `LICENSE`/`NOTICE` untouched (#63).
