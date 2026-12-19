@@ -883,3 +883,24 @@ Twine needs `git submodule update --init tools/python/twine`; the regen script a
 
 Next run: check #74's macOS/iOS re-runs. If the queue merges, rebase #77. Otherwise translate the 14 leftover texts
 (drop the donation tips from the app first) or check the Malay UI on the emulator with a `ci/verify-*` branch.
+
+## Nightly run 30: Sun 20 Dec, 01:47 MYT
+
+No merges or comments from Hamza since run 29. `master` (22e36f3c) unchanged.
+
+### PRs
+- #78 (new, `rebrand/voice-test-tips`): the Settings voice test read out upstream tips asking for donations,
+  translators and developers. Dropped `app_tip_01/02/03/06/07` (strings, Android array, iOS list and test); the five
+  map tips left all have Malay. Regenerated (deletions only). Merges cleanly on `ci/preview-queue`. Android checks and
+  string validation green, APK run 50519705780; iOS jobs queued for macOS runners at log time.
+- #74 and #71: macOS/iOS jobs were cancelled again ("not acquired by hosted runner", GitHub macOS capacity). Re-ran
+  failed jobs; in progress at log time.
+- #69: launch checklist updated.
+
+Leftover Malay gaps after #77: `about_attribution`, `about_licences`, `translated_om_site_url` (URL, no text),
+`osm_wiki_about_url` (URL), four plurals (`bookmarks_places`, `tracks`, `n_items_selected`,
+`delete_n_items_dialog_title`). The donation tips are gone with #78.
+
+Next run: check #71/#74/#78 macOS and iOS results. Then add Malay for the two About texts and the four plurals
+(`ms:other` only) as one small strings PR stacked on #77, or remove the dormant donation code (`DonationView`,
+`ic_donate` menu item).
