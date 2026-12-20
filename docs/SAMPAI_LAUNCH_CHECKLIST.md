@@ -1,6 +1,6 @@
 # Sampai launch checklist
 
-Updated by the nightly run. Last update: Sun 20 Dec 2026.
+Updated by the nightly run. Last update: Mon 21 Dec 2026.
 Goal: a Google Play closed test, then a public launch. Background: `docs/my/AUDIT-2026-11-22.md` on `master`.
 
 Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
@@ -25,7 +25,9 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
   only in the generated `values-ms/strings.xml` with #73 and #75. **(Hamza)** merge #77 after #75; the nightly run
   rebases and regenerates it once they're in. All of #69–#77 in one APK: branch `ci/preview-queue`,
   run [50355733322](https://github.com/hamzaiqbal-dev/malaysia-nav/actions/runs/50355733322), expires 17 Jan 2027.
-- 2–20 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
+- 21 Dec: #79 adds Malay for the last six Android texts (About author line, licences row, four counts), stacked
+  on #77. With the queue, #77, #78 and #79 in, every user-visible Android text has Malay; only two URLs are left.
+- 2–21 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
   earlier macOS cancellations were runner capacity, re-run and passed). **(Hamza)** the whole queue is ready to
   merge in number order.
 
