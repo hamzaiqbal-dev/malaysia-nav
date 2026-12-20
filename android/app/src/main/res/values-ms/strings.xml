@@ -269,6 +269,10 @@
     <string name="already_donated">Sudah menderma</string>
     <string name="remind_me_later">Ingatkan kemudian</string>
     <string name="support_organic_maps">Sokong Sampai</string>
+    <!-- About screen: product name and author line -->
+    <string name="about_attribution">Sampai — dibuat di Malaysia oleh Hamza Iqbal</string>
+    <!-- About screen row: open-source licences and data credits -->
+    <string name="about_licences">Lesen sumber terbuka</string>
     <!-- Text in menu + Button in the main Help dialog. Used in home screen quick actions. -->
     <string name="report_a_bug">Lapor pepijat</string>
     <!-- Toast text when compass calibration may improve the correctness of the current position arrow -->
@@ -553,6 +557,9 @@
     <!-- Do not display all bookmark lists on the map -->
     <string name="bookmark_lists_hide_all">Sembunyikan semua</string>
     <string name="bookmark_lists_show_all">Tunjukkan semua</string>
+    <plurals name="bookmarks_places">
+        <item quantity="other">%d penanda buku</item>
+    </plurals>
     <string name="bookmarks_create_new_group">Buat senarai baharu</string>
     <!-- Bookmark categories screen, button that opens folder selection dialog to import KML/KMZ/GPX/KMB files -->
     <string name="bookmarks_import">Import Penanda Buku dan Trek</string>
@@ -568,6 +575,9 @@
     <string name="phone_number">Nombor telefon</string>
     <string name="profile">Profil OpenStreetMap</string>
     <string name="restore">Pulihkan</string>
+    <plurals name="tracks">
+        <item quantity="other">%d trek</item>
+    </plurals>
     <!-- Settings privacy group in settings screen -->
     <string name="privacy">Privasi</string>
     <string name="privacy_policy">Dasar privasi</string>
@@ -819,6 +829,14 @@
     <string name="share_track">Kongsi Trek</string>
     <!-- Title for the dialog when deleting a track with the track name passed in %@ -->
     <string name="delete_track_dialog_title">Hapus %s?</string>
+    <!-- Bookmark list title in multi-selection mode. %d is the number of selected bookmarks and tracks. -->
+    <plurals name="n_items_selected">
+        <item quantity="other">%d dipilih</item>
+    </plurals>
+    <!-- Title for the dialog when deleting several bookmarks and tracks at once. %d is their number. -->
+    <plurals name="delete_n_items_dialog_title">
+        <item quantity="other">Hapus %d item?</item>
+    </plurals>
     <!-- move track or bookmark from the list button text -->
     <string name="move">Pindah</string>
     <!-- Text for the editing the Track's color button. -->
