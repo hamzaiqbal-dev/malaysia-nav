@@ -904,3 +904,22 @@ Leftover Malay gaps after #77: `about_attribution`, `about_licences`, `translate
 Next run: add Malay for the two About texts and the four plurals
 (`ms:other` only) as one small strings PR stacked on #77, or remove the dormant donation code (`DonationView`,
 `ic_donate` menu item).
+
+## Nightly run 31: Mon 21 Dec, 01:47 MYT
+
+No merges or comments from Hamza since run 30. `master` (22e36f3c) unchanged.
+
+### PRs
+- #79 (new, `strings/ms-about-plurals`, stacked on #77): Malay for `about_attribution`, `about_licences` and the
+  plurals `bookmarks_places`, `tracks`, `n_items_selected`, `delete_n_items_dialog_title` (`ms:other` only).
+  Regenerated: only `values-ms/strings.xml` changed (+18). All 5 Android checks green; APK run 50659105503
+  (#77 + #79 on `master`, without the rest of the queue).
+- #69: launch checklist updated.
+
+Use `tools/unix/generate_localizations.sh` to regenerate. `regenerate_twine.sh` does the reverse (reads the
+generated files back into `data/strings/*.txt` and reorders them): do not run it.
+
+Only two Malay gaps left in Android: `translated_om_site_url` and `osm_wiki_about_url` (URLs, no text).
+
+Next run: remove the dormant donation code (`DonationView`, `ic_donate` menu item and its strings), or rebuild
+`ci/preview-queue` with #78 and #79 for one APK with everything.
