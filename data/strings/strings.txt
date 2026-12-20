@@ -8797,11 +8797,13 @@ zh-Hant = 支援 Sampai
 comment = About screen: product name and author line
 tags = android-app
 en = Sampai — made in Malaysia by Hamza Iqbal
+ms = Sampai — dibuat di Malaysia oleh Hamza Iqbal
 
 [about_licences]
 comment = About screen row: open-source licences and data credits
 tags = android-app
 en = Open-source licences
+ms = Lesen sumber terbuka
 
 [copyright]
 comment = Button in the main Help dialog
@@ -24370,6 +24372,7 @@ lv:one = %d grāmatzīme
 lv:other = %d grāmatzīmes
 mr:one = %d खूणपत्र
 mr:other = %d खूणपत्रे
+ms:other = %d penanda buku
 mt:one = bookmark ta' %d
 mt:two = bookmarks ta' %d
 mt:few = bookmarks ta' %d
@@ -25505,6 +25508,7 @@ lv:one = %d pēdojums
 lv:other = %d pēdojumi
 mr:one = %d ट्रॅक
 mr:other = %d ट्रॅक
+ms:other = %d trek
 mt:one = Trekk %d
 mt:two = %d Trekks
 mt:few = %d Trekks
@@ -40610,6 +40614,7 @@ lv:one = Atlasīts: %d
 lv:other = Atlasīts: %d
 mr:one = %d निवडले
 mr:other = %d निवडले
+ms:other = %d dipilih
 mt:one = Magħżula: %d
 mt:two = Magħżula: %d
 mt:few = Magħżula: %d
@@ -40761,6 +40766,7 @@ lv:one = Dzēst %d vienumu?
 lv:other = Dzēst %d vienumus?
 mr:one = %d घटक हटवायचा?
 mr:other = %d घटक हटवायचे?
+ms:other = Hapus %d item?
 mt:one = Tħassar %d oġġett?
 mt:two = Tħassar %d oġġetti?
 mt:few = Tħassar %d oġġetti?
