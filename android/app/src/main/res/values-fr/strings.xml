@@ -241,8 +241,6 @@
     <string name="feedback">Retour d\'information</string>
     <!-- Text in menu -->
     <string name="help">Aide</string>
-    <!-- Button in the main menu -->
-    <string name="donate">Faire un don</string>
     <string name="already_donated">Déjà donné</string>
     <string name="remind_me_later">Rappeler plus tard</string>
     <string name="support_organic_maps">Soutenir Sampai</string>
@@ -295,8 +293,6 @@
     <string name="pref_appearance_dark">Sombre</string>
     <!-- Settings "Appearance" category: "Scheduled" title, should be consistent with the pref_appearance_title translation. -->
     <string name="pref_appearance_scheduled">Clair de l\'aube au crépuscule</string>
-    <!-- Tex label above the Donate button -->
-    <string name="donate_description">Offrez des cartes gratuites et sans pub à des millions d\'utilisateurs !</string>
 
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">Lorsque vous suivez l\'itinéraire, gardez à l\'esprit les points suivants :</string>

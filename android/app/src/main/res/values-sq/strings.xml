@@ -241,8 +241,6 @@
     <string name="feedback">Reagime</string>
     <!-- Text in menu -->
     <string name="help">Ndihmë</string>
-    <!-- Button in the main menu -->
-    <string name="donate">Dhuroni</string>
     <string name="already_donated">Tashmë keni dhuruar</string>
     <string name="remind_me_later">Kujto më vonë</string>
     <string name="support_organic_maps">Mbështet Sampai</string>
@@ -295,8 +293,6 @@
     <string name="pref_appearance_dark">Errësirë</string>
     <!-- Settings "Appearance" category: "Scheduled" title, should be consistent with the pref_appearance_title translation. -->
     <string name="pref_appearance_scheduled">E çelët nga agimi deri në perëndim</string>
-    <!-- Tex label above the Donate button -->
-    <string name="donate_description">Dhuroni harta falas pa reklama për miliona përdorues!</string>
 
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">Kur ndiqni rrugën, ju lutemi mbani parasysh:</string>

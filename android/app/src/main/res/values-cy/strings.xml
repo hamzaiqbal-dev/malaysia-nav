@@ -241,8 +241,6 @@
     <string name="feedback">Adborth</string>
     <!-- Text in menu -->
     <string name="help">Cymorth</string>
-    <!-- Button in the main menu -->
-    <string name="donate">Cyfrannu</string>
     <string name="already_donated">Wedi cyfrannu eisoes</string>
     <string name="remind_me_later">Atgoffwch fi\'n ddiweddarach</string>
     <string name="support_organic_maps">Cefnogi Sampai</string>
@@ -295,8 +293,6 @@
     <string name="pref_appearance_dark">Tywyll</string>
     <!-- Settings "Appearance" category: "Scheduled" title, should be consistent with the pref_appearance_title translation. -->
     <string name="pref_appearance_scheduled">Golau o wawr hyd fachlud</string>
-    <!-- Tex label above the Donate button -->
-    <string name="donate_description">Rhowch fapiau am ddim heb hysbysebion i filiynau o ddefnyddwyr!</string>
 
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">Wrth ddilyn y llwybr, cofiwch:</string>

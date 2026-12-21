@@ -241,8 +241,6 @@
     <string name="feedback">Terugvoer</string>
     <!-- Text in menu -->
     <string name="help">Help</string>
-    <!-- Button in the main menu -->
-    <string name="donate">Skenk</string>
     <string name="already_donated">Reeds geskenk</string>
     <string name="remind_me_later">Herinner later</string>
     <string name="support_organic_maps">Ondersteun Sampai</string>
@@ -295,8 +293,6 @@
     <string name="pref_appearance_dark">Donker</string>
     <!-- Settings "Appearance" category: "Scheduled" title, should be consistent with the pref_appearance_title translation. -->
     <string name="pref_appearance_scheduled">Lig van dagbreek tot skemer</string>
-    <!-- Tex label above the Donate button -->
-    <string name="donate_description">Skenk gratis kaarte sonder advertensies aan miljoene gebrui</string>
 
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">Wanneer u die roete volg, hou asb. die volgende in gedagte:</string>

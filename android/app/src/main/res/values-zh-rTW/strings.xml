@@ -241,8 +241,6 @@
     <string name="feedback">回饋</string>
     <!-- Text in menu -->
     <string name="help">幫助</string>
-    <!-- Button in the main menu -->
-    <string name="donate">捐助我們</string>
     <string name="already_donated">已捐贈</string>
     <string name="remind_me_later">稍後提醒</string>
     <string name="support_organic_maps">支援 Sampai</string>
@@ -295,8 +293,6 @@
     <string name="pref_appearance_dark">深色</string>
     <!-- Settings "Appearance" category: "Scheduled" title, should be consistent with the pref_appearance_title translation. -->
     <string name="pref_appearance_scheduled">從黎明到黃昏都是淺色</string>
-    <!-- Tex label above the Donate button -->
-    <string name="donate_description">向數百萬使用者贈送無廣告的免費地圖！</string>
 
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">依照路線行進時，請牢記：</string>
