@@ -241,8 +241,6 @@
     <string name="feedback">Feedback</string>
     <!-- Text in menu -->
     <string name="help">Hjælp</string>
-    <!-- Button in the main menu -->
-    <string name="donate">Doner</string>
     <string name="already_donated">Allerede doneret</string>
     <string name="remind_me_later">Påmind mig senere</string>
     <string name="support_organic_maps">Støt Sampai</string>
@@ -295,8 +293,6 @@
     <string name="pref_appearance_dark">Mørk</string>
     <!-- Settings "Appearance" category: "Scheduled" title, should be consistent with the pref_appearance_title translation. -->
     <string name="pref_appearance_scheduled">Lys fra daggry til skumring</string>
-    <!-- Tex label above the Donate button -->
-    <string name="donate_description">Giv gratis kort uden reklamer til millioner af brugere!</string>
 
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">Når du følger ruten, skal du være opmærksom på følgende:</string>

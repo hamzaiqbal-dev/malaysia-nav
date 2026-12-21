@@ -264,8 +264,6 @@
     <string name="feedback">Feedback</string>
     <!-- Text in menu -->
     <string name="help">Help</string>
-    <!-- Button in the main menu -->
-    <string name="donate">Donate</string>
     <string name="already_donated">Already donated</string>
     <string name="remind_me_later">Remind later</string>
     <string name="support_organic_maps">Support Sampai</string>
@@ -322,8 +320,6 @@
     <string name="pref_appearance_dark">Dark</string>
     <!-- Settings "Appearance" category: "Scheduled" title, should be consistent with the pref_appearance_title translation. -->
     <string name="pref_appearance_scheduled">Light from dawn till dusk</string>
-    <!-- Tex label above the Donate button -->
-    <string name="donate_description">Gift free maps with no ads to millions of users!</string>
 
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">When following the route, please keep in mind:</string>

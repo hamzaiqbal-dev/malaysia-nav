@@ -241,8 +241,6 @@
     <string name="feedback">Återkoppling</string>
     <!-- Text in menu -->
     <string name="help">Hjälp</string>
-    <!-- Button in the main menu -->
-    <string name="donate">Donera</string>
     <string name="already_donated">Redan donerat</string>
     <string name="remind_me_later">Påminn senare</string>
     <string name="support_organic_maps">Stöd Sampai</string>
@@ -295,8 +293,6 @@
     <string name="pref_appearance_dark">Mörkt</string>
     <!-- Settings "Appearance" category: "Scheduled" title, should be consistent with the pref_appearance_title translation. -->
     <string name="pref_appearance_scheduled">Ljus från gryning till skymning</string>
-    <!-- Tex label above the Donate button -->
-    <string name="donate_description">Ge bort gratis kartor utan annonser till miljontals användare!</string>
 
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">När du följer vägen, kom ihåg att:</string>

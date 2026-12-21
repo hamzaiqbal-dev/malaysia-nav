@@ -241,8 +241,6 @@
     <string name="feedback">フィードバック</string>
     <!-- Text in menu -->
     <string name="help">ヘルプ</string>
-    <!-- Button in the main menu -->
-    <string name="donate">寄付</string>
     <string name="already_donated">寄付済み</string>
     <string name="remind_me_later">後でリマインド</string>
     <string name="support_organic_maps">Sampai を応援してください</string>
@@ -295,8 +293,6 @@
     <string name="pref_appearance_dark">ダーク</string>
     <!-- Settings "Appearance" category: "Scheduled" title, should be consistent with the pref_appearance_title translation. -->
     <string name="pref_appearance_scheduled">夜明けから夕暮れまでライト</string>
-    <!-- Tex label above the Donate button -->
-    <string name="donate_description">何百万人ものユーザーに広告なしの無料地図を贈ろう！</string>
 
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">案内ルートに従う際は、以下の点にご留意ください：</string>

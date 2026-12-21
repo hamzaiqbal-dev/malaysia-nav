@@ -241,8 +241,6 @@
     <string name="feedback">Maoni</string>
     <!-- Text in menu -->
     <string name="help">Msaada</string>
-    <!-- Button in the main menu -->
-    <string name="donate">Changia</string>
     <string name="already_donated">Tayari kutoa</string>
     <string name="remind_me_later">Kumbusha baadaye</string>
     <string name="support_organic_maps">Usaidizi Sampai</string>
@@ -295,8 +293,6 @@
     <string name="pref_appearance_dark">Giza</string>
     <!-- Settings "Appearance" category: "Scheduled" title, should be consistent with the pref_appearance_title translation. -->
     <string name="pref_appearance_scheduled">Maudhui mepesi kutoka alfajiri hadi machweo</string>
-    <!-- Tex label above the Donate button -->
-    <string name="donate_description">Zawadia mamilioni ya watumiaji ramani za bure bila matangazo!</string>
 
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">Unapofuata njia, tafadhali kumbuka:</string>

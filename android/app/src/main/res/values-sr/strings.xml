@@ -241,8 +241,6 @@
     <string name="feedback">Повратне информације</string>
     <!-- Text in menu -->
     <string name="help">Помоћ</string>
-    <!-- Button in the main menu -->
-    <string name="donate">Донација</string>
     <string name="already_donated">Већ је донирано</string>
     <string name="remind_me_later">Подсећати касније</string>
     <string name="support_organic_maps">Подржава Sampai</string>
@@ -295,8 +293,6 @@
     <string name="pref_appearance_dark">Тамно</string>
     <!-- Settings "Appearance" category: "Scheduled" title, should be consistent with the pref_appearance_title translation. -->
     <string name="pref_appearance_scheduled">Светла од зоре до сумрака</string>
-    <!-- Tex label above the Donate button -->
-    <string name="donate_description">Поклоните бесплатне мапе без огласа милионима корисника!</string>
 
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">Када пратите руту, обратите пажњу на:</string>

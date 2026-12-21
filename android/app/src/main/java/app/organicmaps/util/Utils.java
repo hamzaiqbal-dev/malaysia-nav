@@ -451,11 +451,4 @@ public class Utils
     final LocalTime time = LocalTime.now().plusSeconds(seconds);
     return StringUtils.formatUsingUsLocale("%d:%02d", time.getHour(), time.getMinute());
   }
-
-  // Sampai has no donation page; every donation entry point hides itself when this is empty.
-  @NonNull
-  public static String getDonateUrl(@NonNull Context context)
-  {
-    return "";
-  }
 }

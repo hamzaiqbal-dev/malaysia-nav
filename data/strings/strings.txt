@@ -8496,7 +8496,7 @@ zh-Hant = 問題和解答
 
 [donate]
 comment = Button in the main menu
-tags = android-app,apple-maps
+tags = apple-maps
 en = Donate
 af = Skenk
 ar = تبرع
@@ -11519,7 +11519,7 @@ zh-Hant = 從黎明到黃昏都是淺色
 
 [donate_description]
 comment = Tex label above the Donate button
-tags = android-app,apple-maps
+tags = apple-maps
 en = Gift free maps with no ads to millions of users!
 af = Skenk gratis kaarte sonder advertensies aan miljoene gebrui
 ar = اهْدِ خرائط مجانية بدون إعلانات لملايين المستخدمين!

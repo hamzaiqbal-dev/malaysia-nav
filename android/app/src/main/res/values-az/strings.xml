@@ -241,8 +241,6 @@
     <string name="feedback">Rəy</string>
     <!-- Text in menu -->
     <string name="help">Yardım</string>
-    <!-- Button in the main menu -->
-    <string name="donate">Bağışlamaq</string>
     <string name="already_donated">Artıq ianə edildi</string>
     <string name="remind_me_later">Daha sonra xatırlat</string>
     <string name="support_organic_maps">Sampai-i dəstəkləmək</string>
@@ -295,8 +293,6 @@
     <string name="pref_appearance_dark">Tünd</string>
     <!-- Settings "Appearance" category: "Scheduled" title, should be consistent with the pref_appearance_title translation. -->
     <string name="pref_appearance_scheduled">Şəfəqdən gün batana qədər açıq</string>
-    <!-- Tex label above the Donate button -->
-    <string name="donate_description">Milyonlarla istifadəçiyə reklamsız, pulsuz xəritələr hədiyyə edin!</string>
 
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">Marşrutunuzu izləyərkən aşağıdakıları yadda saxlayın:</string>

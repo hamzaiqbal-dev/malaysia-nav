@@ -241,8 +241,6 @@
     <string name="feedback">ข้อเสนอแนะ</string>
     <!-- Text in menu -->
     <string name="help">ความช่วยเหลือ</string>
-    <!-- Button in the main menu -->
-    <string name="donate">บริจาค</string>
     <string name="already_donated">บริจาคแล้ว</string>
     <string name="remind_me_later">เตือนภายหลัง</string>
     <string name="support_organic_maps">สนับสนุน Sampai</string>
@@ -295,8 +293,6 @@
     <string name="pref_appearance_dark">มืด</string>
     <!-- Settings "Appearance" category: "Scheduled" title, should be consistent with the pref_appearance_title translation. -->
     <string name="pref_appearance_scheduled">สว่างตั้งแต่เช้าจรดค่ำ</string>
-    <!-- Tex label above the Donate button -->
-    <string name="donate_description">มอบแผนที่ฟรีไม่มีโฆษณาให้แก่ผู้ใช้นับล้าน!</string>
 
     <!-- SECTION: Routing dialogs strings -->
     <string name="dialog_routing_disclaimer_title">ขณะกำลังเดินทางตามเส้นทาง โปรดจำไว้ว่า:</string>
