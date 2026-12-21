@@ -923,3 +923,20 @@ Only two Malay gaps left in Android: `translated_om_site_url` and `osm_wiki_abou
 
 Next run: remove the dormant donation code (`DonationView`, `ic_donate` menu item and its strings), or rebuild
 `ci/preview-queue` with #78 and #79 for one APK with everything.
+
+## Nightly run 32: Tue 22 Dec, 01:47 MYT
+
+No merges or comments from Hamza since run 31. `master` (22e36f3c) unchanged; every check on #69–#79 green.
+
+### PRs
+- #80 (new, `rebrand/drop-donation-ui`): removed the dormant Android donation UI (Donate menu item, crowdfunding and
+  New Year help-button icons, unused `DonationView`, its layout, 9 drawables and 5 colours). The string validator
+  rejects texts tagged `android-app` that Android no longer uses, so `donate`/`donate_description` are now
+  `apple-maps` only, regenerated (deletions only). All 6 Android checks green; APK run 50863933776. Merges cleanly
+  with #73, #75, #77, #78, #79.
+- #69: launch checklist updated.
+
+Left: SDK/JNI donation calls (`nativeCanShowCrowdfundingPromo` etc.) and core `Framework::GetDonateUrl`; iOS donation
+view goes with #70.
+
+Next run: rebuild `ci/preview-queue` with #78–#80 for one APK with everything, or remove the SDK/C++ donation code.
