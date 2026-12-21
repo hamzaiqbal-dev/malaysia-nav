@@ -27,7 +27,8 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
   run [50355733322](https://github.com/hamzaiqbal-dev/malaysia-nav/actions/runs/50355733322), expires 17 Jan 2027.
 - 21 Dec: #79 adds Malay for the last six Android texts (About author line, licences row, four counts), stacked
   on #77. With the queue, #77, #78 and #79 in, every user-visible Android text has Malay; only two URLs are left.
-- 2–21 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
+- 22 Dec: #80 removes the dormant Android donation UI; merges cleanly with #75, #78, #79.
+- 2–22 Dec: still no merges or comments; `master` (22e36f3c) green. Every check on #69–#76 is green (the
   earlier macOS cancellations were runner capacity, re-run and passed). **(Hamza)** the whole queue is ready to
   merge in number order.
 
@@ -51,8 +52,9 @@ Legend: [x] done, [ ] left to do, **(Hamza)** only Hamza can do it.
   `2026 Hamza Iqbal`; change it if a company publishes), and keywords (kept out of git, as upstream does).
 - [x] Donate, crowdfunding and Organic Maps community links removed (#62).
 - [ ] The voice test in Settings still read out upstream tips asking for donations and translators: dropped in
-  #78 (independent of the queue, merges cleanly with it). The hidden donation code (`DonationView`, menu entry
-  that shows only with a donate URL) is still in the app, dormant.
+  #78 (independent of the queue, merges cleanly with it). The hidden donation code (`DonationView`, menu entry,
+  crowdfunding/New Year help icons) is removed in #80 (Android, -420 lines). Left for later: the `donate*`
+  strings (iOS still uses them) and the SDK/C++ donation calls.
 - [x] `applicationId` `com.sampai.maps` (#55). Can't change after the first Play upload.
 - [x] Open-source licences screen credits Organic Maps and third-party libraries; "© OpenStreetMap contributors" on
   the map; `LICENSE`/`NOTICE` untouched (#63).
